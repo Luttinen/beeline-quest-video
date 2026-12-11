@@ -1,0 +1,36 @@
+JARVIS
+Copyright (c) 2026 luttinensimo (jaervinen.fi). Kaikki oikeudet pidätetään.
+
+SUOMEKSI
+
+Tämä ohjelmisto, sen lähdekoodi, skriptit, dokumentaatio ja muut tässä
+hakemistossa olevat luttinensimon tekemät aineistot ("Ohjelmisto") ovat luttinensimon
+omaisuutta ja tekijänoikeuslain suojaamia.
+
+Ohjelmistoa tai sen osia ei saa kopioida, muokata, julkaista, jakaa,
+myydä, vuokrata, alilisensoida eikä käyttää muiden teosten pohjana ilman
+luttinensimon etukäteen antamaa kirjallista lupaa.
+
+Ohjelmisto toimitetaan "sellaisenaan" ilman minkäänlaista takuuta. luttinensimo
+ei vastaa mistään Ohjelmiston käytöstä aiheutuvista vahingoista.
+
+Kolmansien osapuolten aineistot (esimerkiksi Python-kirjastot, mallit kansiossa
+models/, ComfyUI, TRELLIS.2, Blender ja muut erikseen merkityt paketit) eivät kuulu
+tämän lisenssin piiriin, vaan niihin sovelletaan niiden omia lisenssiehtoja.
+
+IN ENGLISH
+
+This software, its source code, scripts, documentation and other material
+in this directory authored by luttinensimo (the "Software") are the property of
+luttinensimo and protected by copyright law. All rights reserved.
+
+No part of the Software may be copied, modified, published, distributed,
+sold, rented, sublicensed or used as the basis of other works without
+luttinensimo's prior written permission.
+
+The Software is provided "as is", without warranty of any kind. In no
+event shall luttinensimo be liable for any damages arising from its use.
+
+Third-party material (for example Python libraries, models in models/, ComfyUI,
+TRELLIS.2, Blender and other separately marked packages) is not covered by this
+license and remains subject to its own license terms.

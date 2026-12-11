@@ -1,0 +1,12 @@
+{
+  "name": "luttinen-quest-video",
+  "version": "1.1.0",
+  "devDependencies": {
+    "electron": "44.4.3"
+  },
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  }
+}
