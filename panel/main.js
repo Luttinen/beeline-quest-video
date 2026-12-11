@@ -45,7 +45,7 @@ function openQuest(message) {
   console.info('WoW quest video requested:', message.quest);
   if (!pane) {
     pane = new BrowserWindow({
-      ...position(message.region), title: 'JARVIS – Quest-video', show: false,
+      ...position(message.region), title: 'QuestTube by Luttinen', show: false,
       alwaysOnTop: true, skipTaskbar: true, autoHideMenuBar: true, backgroundColor: '#171717',
       webPreferences: { partition, sandbox: true, contextIsolation: true, nodeIntegration: false }
     });
@@ -64,7 +64,7 @@ function openQuest(message) {
     });
   }
   pane.setBounds(position(message.region));
-  pane.setTitle('JARVIS – Quest-video ' + message.quest);
+  pane.setTitle('QuestTube by Luttinen ' + message.quest);
   clearTimeout(hideTimer);
   pane.setAlwaysOnTop(true, 'screen-saver');
   pane.show();
@@ -73,7 +73,7 @@ function openQuest(message) {
   pane.loadURL(message.url).catch((err) => {
     if (pane && err.code !== 'ERR_ABORTED') {
       console.error('WoW quest video failed:', err.code || err.message);
-      pane.setTitle('JARVIS – YouTuben lataus epäonnistui');
+      pane.setTitle('QuestTube – YouTuben lataus epäonnistui');
     }
   });
 }

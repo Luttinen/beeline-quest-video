@@ -1,4 +1,4 @@
-"""Read the short-lived quest marker emitted by Beeline Video in WoW."""
+"""Read the short-lived quest marker emitted by QuestTube in WoW."""
 from __future__ import annotations
 
 import ctypes

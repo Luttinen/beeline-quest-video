@@ -1,4 +1,4 @@
--- Beeline Video: a copyable YouTube link to the quest you are looking at - the quest log (Pretty Wide Quest Log's
+-- QuestTube: a copyable YouTube link to the quest you are looking at - the quest log (Pretty Wide Quest Log's
 -- window, or the game's own), the quest giver's window and /bee video (the card's quest).
 -- JARVIS reads the video request from the visible game frame. Shift-click opens the copy dialog. A quest
 -- with a direct link (Links.lua, gathered outside the game) gets that video; any other a YouTube search for its name
@@ -25,7 +25,7 @@ local function call(fn, ...)
 end
 local function quest(q) q = tonumber(q); return q and q > 0 and math.floor(q) or nil end
 
-function V.Say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cffffd25aBeeline|r " .. tostring(msg)) end
+function V.Say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cffffd25aQuestTube|r " .. tostring(msg)) end
 
 ---------------------------------------------------------------------------------------------------------------
 -- the quest: its name and its link
@@ -110,7 +110,7 @@ local function build()
   f = CreateFrame("Frame", "BeelineVideo", UIParent)
   f:SetSize(470, 132); f:SetPoint("CENTER", 0, 140)
   Style.Window(f, "BeelineVideo")
-  f.title = Style.WindowTitle(f, 15, 14, -12); f.title:SetText("YouTube-video")
+  f.title = Style.WindowTitle(f, 15, 14, -12); f.title:SetText("QuestTube by Luttinen")
   local close = Style.CloseButton(f)
   -- the other link: the search, or the video (shown only for a quest with a direct link)
   f.other = Style.Button(f, "Haku", 70, 20, function() V.Show(f.q, not f.searching, true) end)

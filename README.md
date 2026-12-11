@@ -1,4 +1,4 @@
-# Quest Video for Beeline
+# QuestTube by Luttinen
 
 Luttisen tekemä YouTube-painike WoW Foreverin tehtäväpäiväkirjaan ja tehtävänantajan ikkunaan. Painike tarjoaa kopioitavan YouTube-haun tehtävän nimellä ja numerolla. Omaan Links.lua-tiedostoon tallennettu videolinkki avaa kyseisen videon. Mukana tulee tyhjä linkkilista. Windowsissa voit myös avata YouTuben suoraan pelin päälle erilliseen paneeliin.
 
