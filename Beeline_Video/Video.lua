@@ -1,15 +1,21 @@
--- QuestTube: a copyable YouTube link to the quest you are looking at - the quest log (Pretty Wide Quest Log's
--- window, or the game's own), the quest giver's window and /bee video (the card's quest).
--- JARVIS reads the video request from the visible game frame. Shift-click opens the copy dialog. A quest
--- with a direct link (Links.lua, gathered outside the game) gets that video; any other a YouTube search for its name
--- and ID.
--- Built on Beeline's look (its global namespace Beeline: Style, Engine), every outside call guarded (pcall): a
--- missing or changed API leaves the button quiet, never an error.
+-- QuestTube uses the game UI. Beeline supplies optional route information.
 local _, my = ...
-local ns = Beeline
-if type(ns) ~= "table" or type(ns.Style) ~= "table" then return end
-local Style = ns.Style
-local C = Style.C
+local ns = type(Beeline) == "table" and Beeline or {}
+local C = { gold = {1, .81, .38}, text = {1, 1, 1}, sub = {.80, .83, .88} }
+local function label(parent, font, color)
+  local text = parent:CreateFontString(nil, "OVERLAY", font)
+  text:SetTextColor(unpack(color))
+  text:SetJustifyH("LEFT")
+  return text
+end
+
+local function button(parent, title, width, height, onClick)
+  local b = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+  b:SetSize(width, height)
+  b:SetText(title)
+  b:SetScript("OnClick", onClick)
+  return b
+end
 
 local V = {}
 ns.Video = V
@@ -109,18 +115,24 @@ local f
 local function build()
   f = CreateFrame("Frame", "BeelineVideo", UIParent)
   f:SetSize(470, 132); f:SetPoint("CENTER", 0, 140)
-  Style.Window(f, "BeelineVideo")
-  f.title = Style.WindowTitle(f, 15, 14, -12); f.title:SetText("QuestTube by Luttinen")
-  local close = Style.CloseButton(f)
+  f:SetFrameStrata("DIALOG")
+  f:EnableMouse(true)
+  f:SetClampedToScreen(true)
+  local background = f:CreateTexture(nil, "BACKGROUND")
+  background:SetAllPoints()
+  background:SetColorTexture(.06, .09, .12, .98)
+  f.title = label(f, "GameFontNormalLarge", C.gold); f.title:SetPoint("TOPLEFT", 14, -12); f.title:SetText("QuestTube by Luttinen")
+  local close = CreateFrame("Button", nil, f, "UIPanelCloseButton")
+  close:SetPoint("TOPRIGHT", 0, 0)
   -- the other link: the search, or the video (shown only for a quest with a direct link)
-  f.other = Style.Button(f, "Haku", 70, 20, function() V.Show(f.q, not f.searching, true) end)
+  f.other = button(f, "Haku", 70, 20, function() V.Show(f.q, not f.searching, true) end)
   f.other:SetPoint("TOPRIGHT", close, "TOPLEFT", -6, 0)
-  f.quest = Style.Text(f, 12, C.text); f.quest:SetPoint("TOPLEFT", 14, -38); f.quest:SetPoint("RIGHT", -14, 0)
+  f.quest = label(f, "GameFontHighlight", C.text); f.quest:SetPoint("TOPLEFT", 14, -38); f.quest:SetPoint("RIGHT", -14, 0)
   f.quest:SetWordWrap(false)
   local box = CreateFrame("Frame", nil, f)
   box:SetPoint("TOPLEFT", 12, -58); box:SetPoint("RIGHT", -12, 0); box:SetHeight(26)
-  local bg = box:CreateTexture(nil, "BACKGROUND"); bg:SetTexture(Style.WHITE); bg:SetAllPoints(); bg:SetVertexColor(1, 1, 1, 0.07)
-  local edge = box:CreateTexture(nil, "BORDER"); edge:SetTexture(Style.WHITE); edge:SetHeight(1)
+  local bg = box:CreateTexture(nil, "BACKGROUND"); bg:SetTexture("Interface\\Buttons\\WHITE8X8"); bg:SetAllPoints(); bg:SetVertexColor(1, 1, 1, 0.07)
+  local edge = box:CreateTexture(nil, "BORDER"); edge:SetTexture("Interface\\Buttons\\WHITE8X8"); edge:SetHeight(1)
   edge:SetPoint("BOTTOMLEFT"); edge:SetPoint("BOTTOMRIGHT"); edge:SetVertexColor(C.gold[1], C.gold[2], C.gold[3], 0.6)
   f.edit = CreateFrame("EditBox", nil, box)
   f.edit:SetPoint("TOPLEFT", 6, 0); f.edit:SetPoint("BOTTOMRIGHT", -6, 0)
@@ -138,7 +150,7 @@ local function build()
       f:Hide()
     end
   end)
-  f.help = Style.Text(f, 11, C.sub); f.help:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 2, -8); f.help:SetPoint("RIGHT", -14, 0)
+  f.help = label(f, "GameFontHighlightSmall", C.sub); f.help:SetPoint("TOPLEFT", box, "BOTTOMLEFT", 2, -8); f.help:SetPoint("RIGHT", -14, 0)
   f.help:SetJustifyH("LEFT")
   f:SetScript("OnHide", function() f.edit:ClearFocus() end)
 end
@@ -202,7 +214,7 @@ function V.Show(q, search, copyOnly)
   f.q, f.url, f.searching = q, url, not (direct and not search)
   f.quest:SetText(string.format("%s |cff8f99ad(ID %d)|r", name or "Quest", q))
   if direct then
-    f.other:Show(); f.other.label:SetText(f.searching and "Video" or "Haku")
+    f.other:Show(); f.other:SetText(f.searching and "Video" or "Haku")
   else f.other:Hide() end
   f.help:SetText((f.searching and "YouTube-haku questin nimellä. " or "Suora video tälle questille. ")
     .. "Ctrl+C kopioi linkin, liitä se selaimeen (Ctrl+V).")
@@ -215,7 +227,7 @@ end
 -- the buttons: one on each quest window, its quest read when clicked (a hover names it)
 
 local function videoButton(parent, getQuest)
-  local b = Style.Button(parent, "YouTube", 66, 18, function(self) V.Show(self.getQuest(), false, IsShiftKeyDown()) end, nil, C.gold, 11)
+  local b = button(parent, "YouTube", 66, 18, function(self) V.Show(self.getQuest(), false, IsShiftKeyDown()) end)
   b.getQuest = getQuest
   b:SetFrameLevel(parent:GetFrameLevel() + 20)
   b:HookScript("OnEnter", function(self)
@@ -280,26 +292,32 @@ loader:SetScript("OnEvent", function() place() end)
 ---------------------------------------------------------------------------------------------------------------
 -- /bee video [questID]: the quest log's selected quest, else the card's
 
+local function command(arg)
+  local m = (arg or ""):lower():match("^%s*(.-)%s*$")
+  if m == "panel" then
+    BeelineVideoPanelEnabled = not BeelineVideoPanelEnabled
+    V.Say(BeelineVideoPanelEnabled and "Videopaneeli käytössä." or "Kopioitava linkki käytössä.")
+    return
+  end
+  if m ~= "" and not m:match("^%d+$") then
+    V.Say("/questtube [questID]  |  /questtube panel")
+    return
+  end
+  local giver = rawget(_G, "QuestFrame")
+  local q = quest(m) or (giver and giver:IsShown() and V.Giver()) or V.Selected() or V.Card()
+  V.Show(q)
+end
+
+SLASH_QUESTTUBE1 = "/questtube"
+SlashCmdList.QUESTTUBE = command
 local beeSlash = SlashCmdList.BEELINE
 if type(beeSlash) == "function" then
   SlashCmdList.BEELINE = function(msg)
-    local m = (msg or ""):lower():gsub("^%s+", ""):gsub("%s+$", "")
-    if m == "videopanel" then
-      BeelineVideoPanelEnabled = not BeelineVideoPanelEnabled
-      V.Say(BeelineVideoPanelEnabled and "Videopaneeli käytössä." or "Kopioitava linkki käytössä.")
-      return
-    end
-    local arg = m:match("^video%s*(.*)$")
-    if arg then
-      local q = quest(arg:match("%d+"))
-      if not q then
-        local giver = rawget(_G, "QuestFrame")
-        q = (giver and giver.IsShown and giver:IsShown() and V.Giver()) or V.Selected() or V.Card()
-      end
-      V.Show(q)
-      return
-    end
-    if m == "" or m == "help" or not m:find("^%a") then return beeSlash(msg) end
-    beeSlash(msg)
+    local m = (msg or ""):lower():match("^%s*(.-)%s*$")
+    if m == "videopanel" then return command("panel") end
+    if m == "video" then return command("") end
+    local id = m:match("^video%s+(%d+)$")
+    if id then return command(id) end
+    return beeSlash(msg)
   end
 end

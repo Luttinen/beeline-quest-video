@@ -76,8 +76,6 @@ def install(game, files):
     print("Installed:", target)
     if backup.exists():
         print("Previous version:", backup)
-    if not (addons / "Beeline" / "Beeline.toc").exists():
-        print("Install Beeline by noopz from CurseForge before starting WoW.")
 
 
 if __name__ == "__main__":

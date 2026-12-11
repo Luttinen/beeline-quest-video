@@ -4,13 +4,12 @@ Luttisen tekemä YouTube-painike WoW Foreverin tehtäväpäiväkirjaan ja tehtä
 
 ## Asennus
 
-1. Asenna **Beeline – Leveling Guide** tekijältä noopz. [Beeline CurseForgessa](https://www.curseforge.com/wow/addons/beeline-leveling-guide)
-2. Lataa uusimman julkaisun **Beeline_Video.zip**. Pura sen Beeline_Video-kansio pelin hakemistoon `_forever_/Interface/AddOns/`. Tai lataa Windowsin **QuestVideo-Windows.zip**, pura se omaan kansioonsa ja kaksoisnapsauta **Asenna.cmd**. Työkalu käyttää Windowsin Python-launcheria (`py -3`).
-3. Käynnistä peli tai kirjoita `/reload`. Valitse quest ja paina **YouTube**. Kopioi osoite Ctrl+C:llä. Komento `/bee video 7` avaa tehtävän 7 linkin.
+1. Lataa uusimman julkaisun **Beeline_Video.zip**. Pura sen Beeline_Video-kansio pelin hakemistoon `_forever_/Interface/AddOns/`. Tai lataa Windowsin **QuestVideo-Windows.zip**, pura se omaan kansioonsa ja kaksoisnapsauta **Asenna.cmd**. Työkalu käyttää Windowsin Python-launcheria (`py -3`).
+2. Käynnistä peli tai kirjoita `/reload`. Valitse quest ja paina **YouTube**. Kopioi osoite Ctrl+C:llä. Komento `/questtube 7` avaa tehtävän 7 linkin.
 
 ## Suoraan pelin päälle Windowsissa
 
-Asenna 64-bittinen Python 3.10–3.13 ja Node.js 22.12+ sekä npm. Avaa puretusta Windows-paketista **Videopaneeli.cmd**. Ensimmäinen käynnistys lataa Python-kirjastot ja Electronin. Pidä ikkuna auki ja kirjoita pelissä kerran `/bee videopanel`. Sama komento palauttaa kopiointitilan. Vaihto+klikkaus näyttää kopioitavan linkin molemmissa tiloissa.
+Asenna 64-bittinen Python 3.10–3.13 ja Node.js 22.12+ sekä npm. Avaa puretusta Windows-paketista **Videopaneeli.cmd**. Ensimmäinen käynnistys lataa Python-kirjastot ja Electronin. Pidä ikkuna auki ja kirjoita pelissä kerran `/questtube panel`. Sama komento palauttaa kopiointitilan. Vaihto+klikkaus näyttää kopioitavan linkin molemmissa tiloissa.
 
 Paneeli tunnistaa etualalla olevan WoW Forever -ikkunan lyhyen värimerkin paikallisesti. Tunnistus käyttää ikkunan vasenta yläkulmaa ja tarvittaessa pelin asiakasalueen tilapäistä kuvakaappausta. Kuvia ei tallenneta eikä lähetetä. Kun painat painiketta, paneeli avaa YouTuben ja lähettää YouTubelle videon osoitteen tai tehtävänumeroon perustuvan haun. YouTuben tavanomainen verkkoliikenne alkaa tällöin. Sulje käynnistysikkuna lopettaaksesi paneelin.
 
@@ -22,4 +21,4 @@ Pelikansion voi valita ympäristömuuttujalla WOW_FOREVER_DIR. Asennus kysyy pol
 
 ## Tekijät
 
-Lisäosa ja asennustyökalut: **Luttinen**. Beeline: **noopz**, erikseen asennettava riippuvuus. Pretty Wide Quest Log, Questie ja QuestieDB ovat valinnaisia. Pelihaara on WoW Forever, käyttöliittymäversio 16001. Windows-paneelin JARVIS-osien alkuperäinen tekijämerkintä on LICENSE-tiedostossa.
+Lisäosa ja asennustyökalut: **Luttinen**. Beeline: **noopz**, valinnainen reittiopas. Pretty Wide Quest Log, Questie ja QuestieDB ovat valinnaisia. Pelihaara on WoW Forever, käyttöliittymäversio 16001. Windows-paneelin JARVIS-osien alkuperäinen tekijämerkintä on LICENSE-tiedostossa.

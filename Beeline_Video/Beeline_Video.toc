@@ -1,12 +1,11 @@
 ## Interface: 16001
 ## Title: QuestTube by Luttinen
-## Notes: Kopioitava YouTube-linkki questin suoritusvideoon: quest logissa, questin antajan ikkunassa ja /bee video. Lisäosa Beelineen (Beeline by noopz - https://github.com/noopz/Beeline).
-## IconTexture: Interface\AddOns\Beeline\Media\logo
-## Version: 1.1.1
+## Notes: YouTube quest guides from the quest log, a quest giver or /questtube.
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+## Version: 1.2.0
 ## Author: Luttinen
 ## SavedVariables: BeelineVideoPanelEnabled
-## Dependencies: Beeline
-## OptionalDeps: Pretty-Wide-Quest-Log, Questie, QuestieDB
+## OptionalDeps: Beeline, Pretty-Wide-Quest-Log, Questie, QuestieDB
 
 Links.lua
 Video.lua
